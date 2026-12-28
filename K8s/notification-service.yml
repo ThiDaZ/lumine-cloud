@@ -36,7 +36,7 @@ metadata:
 spec:
   selector:
     app: notification-service
-  type: LoadBalancer
+  type: ClusterIP # reachable only inside the cluster, go through the gateway
   ports:
     - protocol: TCP
       port: 8084
