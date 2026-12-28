@@ -1,3 +1,38 @@
+# Development realm: a public client and a demo user, so a token can be requested straight away
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: keycloak-realm
+data:
+  lumine-realm.json: |
+    {
+      "realm": "lumine-realm",
+      "enabled": true,
+      "sslRequired": "none",
+      "clients": [
+        {
+          "clientId": "lumine-client",
+          "enabled": true,
+          "publicClient": true,
+          "standardFlowEnabled": false,
+          "directAccessGrantsEnabled": true
+        }
+      ],
+      "users": [
+        {
+          "username": "demo",
+          "enabled": true,
+          "email": "demo@example.com",
+          "emailVerified": true,
+          "firstName": "Demo",
+          "lastName": "User",
+          "credentials": [
+            { "type": "password", "value": "demo", "temporary": false }
+          ]
+        }
+      ]
+    }
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -15,7 +50,7 @@ spec:
       containers:
         - name: keycloak
           image: quay.io/keycloak/keycloak:24.0.1
-          args: ["start-dev"] # developer mode (No HTTPS required)
+          args: ["start-dev", "--import-realm"] # developer mode (No HTTPS required)
           ports:
             - containerPort: 8080
           env:
@@ -37,6 +72,13 @@ spec:
               value: password
             - name: KC_HOSTNAME_STRICT
               value: "false" # Helps prevent redirect loops in dev
+          volumeMounts:
+            - name: realm
+              mountPath: /opt/keycloak/data/import
+      volumes:
+        - name: realm
+          configMap:
+            name: keycloak-realm
 
 ---
 apiVersion: v1
