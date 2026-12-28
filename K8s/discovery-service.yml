@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: discovery-service
-          image: lumine/discovery-service # image of discovery service
+          image: thidaz/discovery-service # image of discovery service
           imagePullPolicy: IfNotPresent # use local image if available
           ports:
             - containerPort: 8761

@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: inventory-service
-          image: lumine/inventory-service
+          image: thidaz/inventory-service
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8082

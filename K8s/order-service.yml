@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: order-service
-          image: lumine/order-service
+          image: thidaz/order-service
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8083

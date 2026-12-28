@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: api-gateway
-          image: lumine/api-gateway
+          image: thidaz/api-gateway
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080

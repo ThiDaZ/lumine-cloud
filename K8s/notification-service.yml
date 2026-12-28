@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: notification-service
-          image: lumine/notification-service
+          image: thidaz/notification-service
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8084
