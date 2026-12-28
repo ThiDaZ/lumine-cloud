@@ -46,6 +46,8 @@ resilience4j:
     instances:
       inventory:
         registerHealthIndicator: true
+        ignoreExceptions: # not a failure of the inventory service
+          - com.lumine.order.exception.OutOfStockException
         eventConsumerBufferSize: 10
         slidingWindowType: COUNT_BASED
         slidingWindowSize: 5 # Check the last 5 calls

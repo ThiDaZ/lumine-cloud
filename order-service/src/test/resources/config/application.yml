@@ -1,3 +1,4 @@
+# loaded on top of the main application.yml
 spring:
   datasource:
     url: jdbc:h2:mem:testdb
@@ -5,6 +6,9 @@ spring:
     username: sa
     password: password
   jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
-  flyway:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+eureka:
+  client:
     enabled: false
