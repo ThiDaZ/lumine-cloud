@@ -25,6 +25,7 @@ metadata:
 spec:
   selector:
     app: zipkin
+  type: LoadBalancer # the README opens it in the browser
   ports:
     - protocol: TCP
       port: 9411

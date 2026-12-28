@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: inventory-service
-          image: lumine/inventory-service
+          image: thidaz/inventory-service
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8082
@@ -42,7 +42,7 @@ metadata:
 spec:
   selector:
     app: inventory-service
-  type: LoadBalancer
+  type: ClusterIP # reachable only inside the cluster, go through the gateway
   ports:
     - protocol: TCP
       port: 8082

@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: notification-service
-          image: lumine/notification-service
+          image: thidaz/notification-service
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8084
@@ -36,7 +36,7 @@ metadata:
 spec:
   selector:
     app: notification-service
-  type: LoadBalancer
+  type: ClusterIP # reachable only inside the cluster, go through the gateway
   ports:
     - protocol: TCP
       port: 8084

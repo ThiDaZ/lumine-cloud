@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: order-service
-          image: lumine/order-service
+          image: thidaz/order-service
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8083
@@ -47,7 +47,7 @@ metadata:
 spec:
   selector:
     app: order-service
-  type: LoadBalancer
+  type: ClusterIP # reachable only inside the cluster, go through the gateway
   ports:
     - protocol: TCP
       port: 8083

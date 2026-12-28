@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: product-service
-          image: lumine/product-service
+          image: thidaz/product-service
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8081
@@ -42,7 +42,7 @@ metadata:
 spec:
   selector:
     app: product-service
-  type: LoadBalancer
+  type: ClusterIP # reachable only inside the cluster, go through the gateway
   ports:
     - protocol: TCP
       port: 8081

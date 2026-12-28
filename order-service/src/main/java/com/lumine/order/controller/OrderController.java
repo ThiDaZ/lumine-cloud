@@ -1,7 +1,9 @@
 package com.lumine.order.controller;
 
 import com.lumine.order.dto.OrderRequest;
+import com.lumine.order.exception.OutOfStockException;
 import com.lumine.order.service.OrderService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,7 +17,7 @@ public class OrderController {
     private final OrderService orderService;
 
     @PostMapping
-    public ResponseEntity<String> placeOrder(@RequestBody OrderRequest orderRequest){
+    public ResponseEntity<String> placeOrder(@Valid @RequestBody OrderRequest orderRequest){
         String response = orderService.placeOrder(orderRequest);
 
         //if it's the fallback message, return 503
@@ -25,4 +27,9 @@ public class OrderController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    @ExceptionHandler(OutOfStockException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public String handleOutOfStock(OutOfStockException exception){
+        return exception.getMessage();
+    }
 }

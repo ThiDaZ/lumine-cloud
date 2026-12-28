@@ -1,3 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+data:
+  create-keycloak-db.sql: |
+    CREATE DATABASE keycloak;
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -29,10 +37,15 @@ spec:
           volumeMounts: # mount the storage here
             - name: postgres-storage
               mountPath: /var/lib/postgresql/data
+            - name: postgres-init # runs once, when the volume is empty
+              mountPath: /docker-entrypoint-initdb.d
       volumes: # connect the claim to the pod
         - name: postgres-storage
           persistentVolumeClaim:
             claimName: postgres-pvc
+        - name: postgres-init
+          configMap:
+            name: postgres-init
 
 ---
 apiVersion: v1
