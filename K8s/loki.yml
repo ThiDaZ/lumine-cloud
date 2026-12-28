@@ -20,3 +20,15 @@ spec:
           # 👇 CHANGE THIS FROM 'command' TO 'args'
           args:
             - "-config.file=/etc/loki/local-config.yaml"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: loki
+spec:
+  selector:
+    app: loki
+  ports:
+    - protocol: TCP
+      port: 3100
+      targetPort: 3100
